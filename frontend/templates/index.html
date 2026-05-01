@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PII Detector for Indian ID Documents</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <p class="eyebrow">Privacy Review Workspace</p>
+            <h1>Detect Aadhaar, PAN, Driving Licence, and other sensitive data before upload.</h1>
+            <p class="subtitle">Scan files or pasted text, review detected PII, and generate a redacted version that is safer to share.</p>
+        </header>
+
+        <main class="layout">
+            <section class="panel controls-panel">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="upload">File Scan</button>
+                    <button class="tab-btn" data-tab="manual">Text Review</button>
+                </div>
+
+                <div id="upload" class="tab-content active">
+                    <div class="dropzone" id="uploadArea">
+                        <div class="dropzone-icon">Scan</div>
+                        <h2>Upload a document</h2>
+                        <p>Supports PDF, TXT, and common image formats.</p>
+                        <input type="file" id="fileInput" accept=".pdf,.txt,.png,.jpg,.jpeg,.gif,.bmp,.tiff,.webp" hidden>
+                    </div>
+                    <div class="selected-file" id="fileInfo" hidden>
+                        <span id="fileName">No file selected</span>
+                        <button class="btn btn-primary" id="scanBtn">Analyze File</button>
+                    </div>
+                </div>
+
+                <div id="manual" class="tab-content">
+                    <label class="field-label" for="manualText">Paste text to inspect</label>
+                    <textarea id="manualText" rows="11" placeholder="Example: Aadhaar 1234 5678 9012, PAN ABCDE1234F, phone, email, address..."></textarea>
+                    <button class="btn btn-primary" id="analyzeBtn">Analyze Text</button>
+                </div>
+
+                <div id="loading" class="loading" hidden>
+                    <div class="spinner"></div>
+                    <p>Reviewing content for sensitive data...</p>
+                </div>
+
+                <div id="errorContainer" class="error-container" hidden>
+                    <span id="errorText"></span>
+                    <button class="close-btn" id="closeErrorBtn" aria-label="Close error">x</button>
+                </div>
+            </section>
+
+            <section class="panel results-panel" id="resultsSection">
+                <div class="results-header">
+                    <div>
+                        <p class="eyebrow">Analysis Results</p>
+                        <h2>PII review summary</h2>
+                    </div>
+                    <button class="btn btn-secondary" id="newScanBtn">Start New Review</button>
+                </div>
+
+                <div class="results-intro" id="resultsIntro">
+                    <p class="intro-title">Protected mode is on.</p>
+                    <p class="intro-copy">Raw Aadhaar, PAN, phone, email, and other detected values will not be shown in the interface. Only masked summaries and redacted output are displayed.</p>
+                </div>
+
+                <div class="metrics">
+                    <article class="metric-card">
+                        <span class="metric-label">PII Findings</span>
+                        <strong id="piiCount">0</strong>
+                    </article>
+                    <article class="metric-card">
+                        <span class="metric-label">Categories</span>
+                        <strong id="categoryCount">0</strong>
+                    </article>
+                    <article class="metric-card">
+                        <span class="metric-label">Review Status</span>
+                        <strong id="reviewStatus">Clear</strong>
+                    </article>
+                </div>
+
+                <div class="info-grid">
+                    <section class="card">
+                        <h3>Detected PII</h3>
+                        <div id="piiResults" class="stack-list empty-state">No findings yet.</div>
+                    </section>
+
+                    <section class="card">
+                        <h3>Possible Document Types</h3>
+                        <div id="documentSignals" class="stack-list empty-state">No document signatures detected.</div>
+                    </section>
+                </div>
+
+                <section class="card">
+                    <div class="card-header">
+                        <h3>Protected Preview</h3>
+                    </div>
+                    <pre class="text-block" id="extractedText"></pre>
+                </section>
+
+                <section class="card">
+                    <div class="card-header actions-inline">
+                        <h3>Redacted Output</h3>
+                        <div class="button-row">
+                            <button class="btn btn-secondary" id="copyRedactedBtn">Copy</button>
+                            <button class="btn btn-primary" id="downloadRedactedBtn">Download</button>
+                        </div>
+                    </div>
+                    <pre class="text-block redacted" id="redactedText"></pre>
+                </section>
+
+                <section class="card" id="visualRedactionCard" hidden>
+                    <div class="card-header actions-inline">
+                        <h3>Masked Document Preview</h3>
+                        <div class="button-row">
+                            <a class="btn btn-primary btn-link" id="downloadMaskedDocBtn" href="#" download>Download Masked File</a>
+                        </div>
+                    </div>
+                    <div class="visual-preview" id="visualPreviewContainer">
+                        <img id="visualPreviewImage" alt="Masked document preview" hidden>
+                        <div class="empty-state" id="visualPreviewFallback">A downloadable masked document will appear here after image or PDF redaction is created.</div>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+Flask
+Flask-Cors
+Flask-RESTful
+Pillow
+PyMuPDF
+pytesseract
+pandas
+numpy
+nltk
+regex
+python-dotenv
+pytest
+pytest-flask
